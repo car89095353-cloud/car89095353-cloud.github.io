@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="동탄 능동에서 한자리 18년째 1인 정비로 운영하는 카센터 차타고. 1998년 정비 시작, 누적 정비 20,145건, 국산차 정비 및 하체 부싱 단품 교환 전문.">
+  <meta property="og:title" content="차타고 · 동탄 1인 카센터">
+  <meta property="og:description" content="1998년 정비 시작 · 동탄 한자리 18년 1인 정비. 누적 정비 20,145건, 네이버 리뷰 4.9점(155건).">
+  <meta property="og:image" content="https://car89095353-cloud.github.io/images/chatago-shop.jpg">
+  <meta property="og:type" content="website">
   <title>차타고 · 동탄 1인 카센터</title>
   <style>
     :root {
@@ -338,6 +342,38 @@
       padding: 28px 0 24px;
     }
 
+    .shop-photo-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .shop-photo-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .shop-photo-caption {
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .shop-photo-caption strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
     .loc-card {
       background: var(--bg-elev);
       border: 1px solid var(--line);
@@ -521,7 +557,21 @@
   <section class="location-band" id="location">
     <div class="wrap">
       <div class="section-head dark">
-        <h2>오시는 길 · 상담 안내</h2>
+        <h2>매장 외관 · 오시는 길</h2>
+      </div>
+
+      <div class="shop-photo-card">
+        <img
+          src="images/chatago-shop.jpg"
+          alt="동탄 능동 1인 카센터 차타고 매장 외관 (경기도 화성시 동탄구 여울로3길 10)"
+          width="1200"
+          height="900"
+          loading="lazy"
+        >
+        <div class="shop-photo-caption">
+          <strong>차타고 매장 외관</strong>
+          <span>화성시 동탄구 여울로3길 10, 1층 (능동)</span>
+        </div>
       </div>
 
       <div class="loc-card">
