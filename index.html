@@ -335,6 +335,71 @@
       word-break: keep-all;
     }
 
+    /* Work case gallery */
+    .case-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 1px solid rgba(24, 26, 31, 0.06);
+      box-shadow: 0 4px 16px rgba(17, 19, 23, 0.05);
+    }
+
+    .case-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .case-sub {
+      font-size: 13.5px;
+      color: var(--text-dark-muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .case-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .case-step {
+      margin: 0;
+    }
+
+    .case-step img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 11px;
+      border: 1px solid rgba(24, 26, 31, 0.08);
+    }
+
+    .case-step figcaption {
+      margin-top: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.35;
+    }
+
+    .case-step figcaption span {
+      color: #b56f00;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+
     /* Dark location section */
     .location-band {
       background: var(--bg);
@@ -549,6 +614,47 @@
         <div class="svc-card">
           <h3>진단기 점검 · 전장 수리</h3>
           <p>계기판 경고등 스캐너 정밀 진단, 센서류, 배터리·알터네이터, 유리기어 등 일상 고장 정비</p>
+        </div>
+      </div>
+
+      <div class="section-head" id="cases" style="margin-top: 28px;">
+        <h2>실제 작업 사례</h2>
+      </div>
+
+      <div class="case-card">
+        <div class="case-title">아반떼 HD 변속레버 케이블 부싱 단품 교환</div>
+        <p class="case-sub">케이블 통교환 대신 마모·파손된 부싱 단품만 정품 규격으로 교체해 수리비를 절감했습니다.</p>
+        <div class="case-grid">
+          <figure class="case-step">
+            <img
+              src="images/work-shift-bushing-1-before.jpg"
+              alt="동탄 카센터 차타고 아반떼 HD 변속레버 케이블 부싱 파손 및 케이블 이탈 확인"
+              width="960"
+              height="720"
+              loading="lazy"
+            >
+            <figcaption><span>01</span>고장 확인 (부싱 파손 · 이탈)</figcaption>
+          </figure>
+          <figure class="case-step">
+            <img
+              src="images/work-shift-bushing-2-part.jpg"
+              alt="아반떼 HD 변속레버 케이블 신품 부싱 단품 준비"
+              width="960"
+              height="720"
+              loading="lazy"
+            >
+            <figcaption><span>02</span>신품 부싱 단품 준비</figcaption>
+          </figure>
+          <figure class="case-step">
+            <img
+              src="images/work-shift-bushing-3-after.jpg"
+              alt="동탄 카센터 차타고 아반떼 HD 변속레버 케이블 부싱 교체 및 장착 완료"
+              width="960"
+              height="720"
+              loading="lazy"
+            >
+            <figcaption><span>03</span>교체 · 케이블 장착 완료</figcaption>
+          </figure>
         </div>
       </div>
     </div>
