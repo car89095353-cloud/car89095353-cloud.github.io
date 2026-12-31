@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="동탄 능동에서 한자리 18년째 1인 정비로 운영하는 카센터 차타고. 1998년 정비 시작, 누적 정비 20,145건, 국산차 정비 및 하체 부싱 단품 교환 전문.">
+  <title>차타고 · 동탄 1인 카센터</title>
+  <style>
+    :root {
+      --bg: #111317;
+      --bg-elev: #1a1d24;
+      --card: #222630;
+      --card-light: #f6f4ef;
+      --line: rgba(255, 255, 255, 0.10);
+      --text: #f5f5f3;
+      --text-muted: #b4bac5;
+      --text-dark: #181a1f;
+      --text-dark-muted: #555b66;
+      --amber: #f5a623;
+      --amber-deep: #d98a0b;
+      --amber-soft: rgba(245, 166, 35, 0.14);
+      --amber-border: rgba(245, 166, 35, 0.38);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background:
+        radial-gradient(circle at 82% 6%, rgba(245, 166, 35, 0.16) 0%, rgba(17, 19, 23, 0) 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0 14px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--amber);
+      color: #15171c;
+      font-weight: 800;
+      font-size: 21px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(245, 166, 35, 0.25);
+    }
+
+    .brand-name {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .tel-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    .tel-pill:active {
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 20px 0 26px;
+    }
+
+    .badge-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #ffc663;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    h1 {
+      font-size: clamp(28px, 7.6vw, 40px);
+      line-height: 1.24;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .hero-desc {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 26px;
+      word-break: keep-all;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #15171c;
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 20px 0 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: clamp(19px, 5vw, 24px);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 3px;
+    }
+
+    .stat-item span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      word-break: keep-all;
+      line-height: 1.35;
+    }
+
+    /* Light surface section (credibility & specialty) */
+    .light-band {
+      background: #eceae4;
+      color: var(--text-dark);
+      margin-top: 22px;
+      padding: 28px 0 34px;
+      border-radius: 26px 26px 0 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #9e6200;
+      white-space: nowrap;
+    }
+
+    .section-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(24, 26, 31, 0.12);
+    }
+
+    .section-head.dark h2 {
+      color: #ffc663;
+    }
+
+    .section-head.dark::after {
+      background: var(--line);
+    }
+
+    .info-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(24, 26, 31, 0.06);
+      box-shadow: 0 4px 16px rgba(17, 19, 23, 0.05);
+    }
+
+    .info-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .card-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #fdf3df;
+      color: #b56f00;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .info-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+      letter-spacing: -0.02em;
+    }
+
+    .info-card p {
+      font-size: 14.5px;
+      color: var(--text-dark-muted);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    /* Dark service cards inside light band bottom or separate band */
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .service-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .svc-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 17px 18px;
+      border: 1px solid rgba(24, 26, 31, 0.06);
+    }
+
+    .svc-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+    }
+
+    .svc-card p {
+      font-size: 13.5px;
+      color: var(--text-dark-muted);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    /* Dark location section */
+    .location-band {
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 0 24px;
+    }
+
+    .loc-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .loc-row {
+      display: flex;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: flex-start;
+    }
+
+    .loc-row:first-child {
+      padding-top: 0;
+    }
+
+    .loc-row:last-of-type {
+      border-bottom: none;
+      padding-bottom: 14px;
+    }
+
+    .loc-label {
+      width: 68px;
+      flex-shrink: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .loc-val {
+      font-size: 14.5px;
+      color: var(--text);
+      word-break: keep-all;
+      line-height: 1.5;
+    }
+
+    .loc-val a {
+      color: #ffc663;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .loc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: #7c8494;
+      margin-top: 22px;
+      line-height: 1.5;
+    }
+
+    /* Sticky bottom bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(17, 19, 23, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      z-index: 50;
+    }
+
+    .sticky-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-sticky-light {
+      background: #f0efe9;
+      color: #15171c;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top">
+        <span class="brand-badge">차</span>
+        <span class="brand-name">차타고</span>
+      </a>
+      <a class="tel-pill" href="tel:01089095353">010-8909-5353</a>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="badge-line">🔧 1998년 정비 시작 · 동탄 한자리 18년 1인 정비</div>
+      <h1>28년 경력 대표가<br>외주 없이 직접 정비합니다</h1>
+      <p class="hero-desc">
+        동탄 능동에서 한자리 18년째 1인 정비로 운영하는 카센터 <strong>차타고</strong>입니다.
+        국산차 일반 정비부터 하체 부싱 단품 교환까지, 채성철 대표가 처음부터 끝까지 직접 꼼꼼하게 점검하고 시공합니다.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tel:01089095353">📞 전화 상담하기</a>
+        <a class="btn btn-ghost" href="https://blog.naver.com/car5353" target="_blank" rel="noopener">작업 사례 보기</a>
+        <a class="btn btn-ghost" href="#services">정비 안내 보기</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item">
+          <strong>28년 경력</strong>
+          <span>1998년 정비 시작 · 1인 정비</span>
+        </div>
+        <div class="stat-item">
+          <strong>20,145건</strong>
+          <span>카호스 누적 정비 기록</span>
+        </div>
+        <div class="stat-item">
+          <strong>4.9점</strong>
+          <span>네이버 리뷰 155건</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="light-band">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>전문 이력 · 강점</h2>
+      </div>
+
+      <div class="info-card">
+        <div class="card-row">
+          <div class="card-ico">🏆</div>
+          <div>
+            <h3>동탄 능동 한자리 18년 · 카포스 소속</h3>
+            <p>1998년부터 현장에서 직접 정비해 온 채성철 대표가 접수·진단·시공·출고까지 혼자 책임집니다. 과잉 정비 없이 꼭 필요한 부분만 정직하게 안내합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="card-row">
+          <div class="card-ico">🔩</div>
+          <div>
+            <h3>하체 부싱 단품 교환 전문 장비 보유</h3>
+            <p>관통 유압식 하체 부싱 지그 풀세트를 보유하고 있어, 볼조인트와 암 본체가 정상이면 어셈블리 통교환 대신 부싱 단품만 교환해 부품비를 크게 절약할 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" id="services" style="margin-top: 28px;">
+        <h2>주요 정비 안내</h2>
+      </div>
+
+      <div class="service-grid">
+        <div class="svc-card">
+          <h3>하체 소음 · 부싱 교환</h3>
+          <p>로워암·텐션암 부싱, 활대링크·활대고무, 너클 볼조인트 등 방지턱·코너 하체 잡소리 정밀 점검 및 시공</p>
+        </div>
+        <div class="svc-card">
+          <h3>엔진 · 점화 · 냉각 계통</h3>
+          <p>점화플러그·코일, 워터펌프, 냉각수·부동액, 각종 누유·가스켓, 타이밍·구동벨트 정비</p>
+        </div>
+        <div class="svc-card">
+          <h3>오일류 · 브레이크 소모품</h3>
+          <p>엔진오일, 미션오일 순환식, 브레이크 패드·디스크·브레이크액, 필터류 정기 관리</p>
+        </div>
+        <div class="svc-card">
+          <h3>진단기 점검 · 전장 수리</h3>
+          <p>계기판 경고등 스캐너 정밀 진단, 센서류, 배터리·알터네이터, 유리기어 등 일상 고장 정비</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="location-band" id="location">
+    <div class="wrap">
+      <div class="section-head dark">
+        <h2>오시는 길 · 상담 안내</h2>
+      </div>
+
+      <div class="loc-card">
+        <div class="loc-row">
+          <div class="loc-label">상호</div>
+          <div class="loc-val">차타고 (1인 카센터 · 채성철 대표)</div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-label">주소</div>
+          <div class="loc-val">경기도 화성시 동탄구 여울로3길 10, 1층 (능동)</div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-label">전화</div>
+          <div class="loc-val"><a href="tel:01089095353">010-8909-5353</a></div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-label">영업시간</div>
+          <div class="loc-val">
+            월~금 09:00 - 18:30<br>
+            토요일 09:30 - 15:00
+          </div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-label">정기휴무</div>
+          <div class="loc-val">매주 일요일 (공휴일·새해 첫날 휴무)</div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-label">편의</div>
+          <div class="loc-val">예약 · 주차 · 무선 인터넷 · 간편결제</div>
+        </div>
+
+        <div class="loc-actions">
+          <a class="btn btn-ghost" href="https://m.place.naver.com/place/2097786153/home" target="_blank" rel="noopener">네이버 플레이스·지도</a>
+          <a class="btn btn-ghost" href="https://blog.naver.com/car5353" target="_blank" rel="noopener">네이버 블로그 보기</a>
+        </div>
+      </div>
+
+      <p class="footer-note">
+        차타고 · 경기도 화성시 동탄구 여울로3길 10 (능동) · 010-8909-5353<br>
+        동탄 · 능동 · 병점 · 진안동 · 화성 국산차 정비 · 하체 부싱 교환
+      </p>
+    </div>
+  </section>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <a class="btn btn-primary" href="tel:01089095353">📞 전화 상담</a>
+      <a class="btn btn-sticky-light" href="https://blog.naver.com/car5353" target="_blank" rel="noopener">작업사진 보기</a>
+    </div>
+  </div>
+</body>
+</html>
